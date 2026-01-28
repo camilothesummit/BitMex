@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:order_book_widget_riverpod/models/order.dart';
 import 'package:order_book_widget_riverpod/models/order_book.dart';
 
@@ -36,7 +35,7 @@ void _addOrders(
   List<dynamic> data,
 ) {
   for (final item in data) {
-    final order = Order.fromJson(item);
+    final order = OrderMapper.fromMap(item);
     if (order.side == 'Buy') {
       buyOrders[order.id] = order;
     } else if (order.side == 'Sell') {
@@ -51,7 +50,7 @@ void _removeOrders(
   List<dynamic> data,
 ) {
   for (final item in data) {
-    final order = Order.fromJson(item);
+    final order = OrderMapper.fromMap(item);
     if (order.side == 'Buy') {
       buyOrders.remove(order.id);
     } else if (order.side == 'Sell') {

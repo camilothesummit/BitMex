@@ -1,12 +1,12 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:dart_mappable/dart_mappable.dart';
 import 'order.dart';
 
-part 'order_book.freezed.dart';
+part 'order_book.mapper.dart';
 
-@freezed
-abstract class OrderBook with _$OrderBook {
-  const factory OrderBook({
-    required Map<int, Order> buyOrders,
-    required Map<int, Order> sellOrders,
-  }) = _OrderBook;
+@MappableClass(caseStyle: CaseStyle.snakeCase)
+class OrderBook with OrderBookMappable {
+  final Map<int, Order> buyOrders;
+  final Map<int, Order> sellOrders;
+
+  OrderBook({required this.buyOrders, required this.sellOrders});
 }
