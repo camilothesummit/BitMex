@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:order_book_widget_riverpod/models/order.dart';
 import 'package:order_book_widget_riverpod/models/order_book.dart';
 
