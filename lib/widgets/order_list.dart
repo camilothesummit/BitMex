@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:order_book_widget_riverpod/models/order.dart';
 
 class OrdersList extends StatefulWidget {
-  final List orders;
+  final List<Order> orders;
 
   const OrdersList({super.key, required this.orders});
 
@@ -20,9 +21,9 @@ class _OrdersListState extends State<OrdersList> {
             cells: [
               DataCell(
                 Text(
-                  order["price"].toString(),
+                  order.price.toString(),
                   style: TextStyle(
-                    color: order["side"] == "Buy" ? Colors.green : Colors.red,
+                    color: order.side == "Buy" ? Colors.green : Colors.red,
                   ),
                 ),
               ),

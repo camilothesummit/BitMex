@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:order_book_widget_riverpod/providers/orders_provider.dart';
 import 'package:order_book_widget_riverpod/widgets/order_list.dart';
+import 'package:order_book_widget_riverpod/domain/order_book_logic.dart';
 
 class Home extends ConsumerStatefulWidget {
   const Home({super.key});
@@ -17,8 +18,8 @@ class _HomeState extends ConsumerState<Home> {
 
     return orderBookAsync.when(
       data: (orderBook) {
-        final buyOrders = orderBook.sortBuyOrders();
-        final sellOrders = orderBook.sortSellOrders();
+        final buyOrders = orderBook.sortedBuyOrders;
+        final sellOrders = orderBook.sortedSellOrders;
 
         return Scaffold(
           appBar: AppBar(title: Text("Order Book")),

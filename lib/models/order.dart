@@ -1,17 +1,26 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'order.g.dart';
+
+@JsonSerializable()
 class Order {
   final String symbol;
   final int id;
   final String side;
-  final int size;
+  final int? size;
   final int price;
-  final String timeStamp;
+  final String? timestamp;
 
   const Order({
     required this.symbol,
     required this.id,
     required this.side,
-    required this.size,
+    this.size,
     required this.price,
-    required this.timeStamp,
+    this.timestamp,
   });
+
+  factory Order.fromJson(Map<String, dynamic> json) => _$OrderFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderToJson(this);
 }

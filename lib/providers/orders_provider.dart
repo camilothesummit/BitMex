@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:order_book_widget_riverpod/domain/order_book_logic.dart';
 import 'package:order_book_widget_riverpod/models/order_book.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -15,31 +16,13 @@ final orderBookProvider = StreamProvider.autoDispose<OrderBook>((ref) async* {
 
   await for (final value in channel.stream) {
     final decoded = jsonDecode(value.toString());
-
     if (decoded["table"] == "orderBookL2_25") {
-      final newBuyOrders = Map<int, dynamic>.from(orderBook.buyOrders);
-      final newSellOrders = Map<int, dynamic>.from(orderBook.sellOrders);
-      final newOrderBook = OrderBook(
-        buyOrders: newBuyOrders,
-        sellOrders: newSellOrders,
+      orderBook = applyOrderBookAction(
+        orderBook,
+        decoded['action'],
+        decoded['data'],
       );
 
-      switch (decoded["action"]) {
-        case "partial":
-          newOrderBook.buyOrders.clear();
-          newOrderBook.sellOrders.clear();
-          newOrderBook.addOrders(decoded["data"]);
-          break;
-        case "insert":
-        case "update":
-          newOrderBook.addOrders(decoded["data"]);
-          break;
-        case "delete":
-          newOrderBook.removeOrders(decoded["data"]);
-          break;
-      }
-
-      orderBook = newOrderBook;
       yield orderBook;
     }
   }
