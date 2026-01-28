@@ -34,8 +34,7 @@ void _addOrders(
   Map<int, Order> sellOrders,
   List<dynamic> data,
 ) {
-  for (final item in data) {
-    final order = OrderMapper.fromMap(item);
+  for (final order in data) {
     if (order.side == 'Buy') {
       buyOrders[order.id] = order;
     } else if (order.side == 'Sell') {
@@ -49,8 +48,7 @@ void _removeOrders(
   Map<int, Order> sellOrders,
   List<dynamic> data,
 ) {
-  for (final item in data) {
-    final order = OrderMapper.fromMap(item);
+  for (final order in data) {
     if (order.side == 'Buy') {
       buyOrders.remove(order.id);
     } else if (order.side == 'Sell') {
